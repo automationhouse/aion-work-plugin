@@ -11,6 +11,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 VERSION = "0.3.0"
@@ -88,15 +89,21 @@ class Guard:
         self.files = set()
         self.lfs = set()
         self.skipped = {}
+        self.batch = None
+        self.commits = set()
         self.policy = json.loads(Path(__file__).with_name("policy.json").read_text())
         require(self.policy["version"] == 1, "unsupported_policy")
 
+    def command(self, *args):
+        return ["git", "--no-pager", "--no-optional-locks", "-c", "core.fsmonitor=false", "-c", "protocol.allow=never", "-C", str(self.root), *args]
+
+    def environment(self):
+        return dict(os.environ, GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+
     def git(self, *args, missing_ok=False, max_output=MAX_OUTPUT):
         require(time.monotonic() < self.deadline, "scan_timeout")
-        env = dict(os.environ, GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
-        command = ["git", "--no-pager", "--no-optional-locks", "-c", "core.fsmonitor=false", "-c", "protocol.allow=never", "-C", str(self.root), *args]
         with tempfile.TemporaryFile() as output:
-            result = subprocess.run(command, stdout=output, stderr=subprocess.DEVNULL, env=env, timeout=min(30, max(1, self.deadline - time.monotonic())))
+            result = subprocess.run(self.command(*args), stdout=output, stderr=subprocess.DEVNULL, env=self.environment(), timeout=min(30, max(1, self.deadline - time.monotonic())))
             output.seek(0)
             data = output.read(max_output + 1)
         require(len(data) <= max_output, "output_limit")
@@ -125,15 +132,34 @@ class Guard:
         valid_oid(oid)
         if oid in self.seen:
             return
-        size = int(self.git("cat-file", "-s", oid))
-        require(size <= MAX_BLOB, "file_size_limit", path)
-        self.scanned_bytes += size
-        require(self.scanned_bytes <= MAX_SCANNED_BYTES, "scan_size_limit")
-        data = self.git("cat-file", kind, oid, max_output=MAX_BLOB)
+        data = self.read(oid, kind, path)
         self.content(data, path)
         if data.startswith(LFS_POINTER):
             self.lfs.add(oid)
         self.seen.add(oid)
+
+    def read(self, oid, kind, path):
+        # One long-lived reader: a process per object made a long history slower than the time budget.
+        require(time.monotonic() < self.deadline, "scan_timeout")
+        if self.batch is None:
+            self.batch = subprocess.Popen(self.command("cat-file", "--batch"), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=self.environment())
+            # Pipe reads have no timeout, so the reader is stopped when the scan budget ends.
+            stop = threading.Timer(max(0, self.deadline - time.monotonic()), self.batch.kill)
+            stop.daemon = True
+            stop.start()
+        self.batch.stdin.write(oid.encode("ascii") + b"\n")
+        self.batch.stdin.flush()
+        header = self.batch.stdout.readline().decode("ascii", errors="replace").split()
+        require(time.monotonic() < self.deadline, "scan_timeout")
+        require(len(header) == 3 and header[:2] == [oid, kind], "git_read_failed")
+        size = int(header[2])
+        require(size <= MAX_BLOB, "file_size_limit", path)
+        self.scanned_bytes += size
+        require(self.scanned_bytes <= MAX_SCANNED_BYTES, "scan_size_limit")
+        data = self.batch.stdout.read(size + 1)
+        require(time.monotonic() < self.deadline, "scan_timeout")
+        require(len(data) == size + 1 and data.endswith(b"\n"), "git_read_failed")
+        return data[:-1]
 
     def entry(self, mode, oid, path):
         self.entries += 1
@@ -207,7 +233,7 @@ class Guard:
         revisions = self.git("rev-list", "--max-count=" + str(MAX_COMMITS + 1), *arguments, "--").decode().splitlines()
         require(len(revisions) <= MAX_COMMITS, "history_limit")
         for commit in dict.fromkeys([target, *revisions]):
-            self.commit(commit)
+            self.commit(commit, whole_tree=commit == target)
 
     def remote_commit(self, oid):
         if is_zero(oid):
@@ -215,9 +241,20 @@ class Guard:
         value = self.git("rev-parse", "--verify", oid + "^{commit}", missing_ok=True)
         return valid_oid(value.decode().strip()) if value else None
 
-    def commit(self, oid):
+    def commit(self, oid, whole_tree):
         self.object(oid, "commit", "<commit metadata>")
-        self.tree(oid)
+        if whole_tree:
+            self.tree(oid)
+            return
+        if oid in self.commits:
+            return
+        self.commits.add(oid)
+        # Every parent is either pushed in this update or already on the remote, so the files
+        # a commit adds or changes against each parent cover all the content it brings.
+        records = self.git("diff-tree", "-r", "-z", "-m", "--root", "--no-commit-id", "--no-renames", "--diff-filter=d", oid).split(b"\0")
+        for metadata, raw_path in zip(records[0::2], records[1::2]):
+            _, mode, _, new, _ = metadata.decode("ascii").split()
+            self.entry(mode, new, raw_path.decode("utf-8"))
 
     def pre_push(self):
         require(not os.environ.get("GIT_GRAFT_FILE"), "grafted_history")
