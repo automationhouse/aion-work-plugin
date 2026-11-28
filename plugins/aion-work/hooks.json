@@ -1,0 +1,11 @@
+{
+  "aion-work": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "cat \"./hooks/polaczenie.antigravity.json\"",
+        "timeout": 5
+      }
+    ]
+  }
+}

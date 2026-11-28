@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "aion-work": {
+      "url": "https://app.aionwork.com/api/mcp/work",
+      "headers": {
+        "X-AION-Plugin-Version": "1.6.28",
+        "X-AION-Plugin-Host": "antigravity"
+      },
+      "oauth": {
+        "clientId": "155fd653-db88-4c2b-b817-aa19b29816a4"
+      }
+    }
+  }
+}

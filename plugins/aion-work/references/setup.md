@@ -33,7 +33,7 @@ Twój start z AION WORK
 
 Gdy host wyświetla obrazki w rozmowie i masz narzędzie, które je tam pokazuje, mapę pokazujesz jako obrazek. W pozostałych miejscach pokazujesz ją tekstem jak wyżej. Po każdym kroku pokazujesz mapę znowu: „✓” przy kroku z potwierdzonym wynikiem narzędzia, z krótkim wynikiem po dwukropku, „→” przy bieżącym i „–” przy kroku, który osoba pominęła, np. „– Poczta i kalendarz: bez podłączania”. Zapowiedź, otwarte okno ani status „połączono” nie odhaczają kroku.
 
-**Połącz.** Nazywasz aplikację, w której piszesz, według `requestOrigin`: „Połączę AION z Twoim Claude” albo „z Twoim ChatGPT”. Drogę logowania dobierasz po faktycznie dostępnych narzędziach, nie po nazwie aplikacji, według [połączenia](connection.md#uruchomienie-oauth). Przed otwarciem przeglądarki mówisz:
+**Połącz.** Nazywasz aplikację, w której piszesz, według `requestOrigin`: „Połączę AION z Twoim Claude”, „z Twoim ChatGPT” albo „z Twoim Antigravity”. Drogę logowania dobierasz po faktycznie dostępnych narzędziach, nie po nazwie aplikacji, według [połączenia](connection.md#uruchomienie-oauth). Przed otwarciem przeglądarki mówisz:
 
 > Zaloguj się mailem, na który przyszło zaproszenie. Sprawdź, że adres w przeglądarce to app.aionwork.com. To logowanie nie daje dostępu do Twojej poczty.
 

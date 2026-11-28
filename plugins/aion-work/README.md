@@ -1,6 +1,6 @@
 # AION WORK
 
-AION WORK brings daily work routines, MarketingOS, SalesOS, CustomerOS, AI Powered CEO, personal MIND access and team collaboration to Codex and Claude Code. The plugin connects to AION over MCP. Its skills and working methods are primarily in Polish.
+AION WORK brings daily work routines, MarketingOS, SalesOS, CustomerOS, AI Powered CEO, personal MIND access and team collaboration to Codex, Claude Code and Antigravity. The plugin connects to AION over MCP. Its skills and working methods are primarily in Polish.
 
 This is AION's distribution repository. Installing the plugin is separate from connecting an AION account. Protected features require an eligible AION account; individual modules and resources have their own access rules. Installing this public package does not grant access to paid methods, company data or private MIND content.
 
@@ -29,6 +29,14 @@ codex plugin add aion-work@aion-prod
 ```
 
 You can also select AION WORK from the `aion-prod` source in Codex's plugin browser after adding the marketplace.
+
+### Antigravity
+
+```sh
+agy plugin install https://github.com/automationhouse/aion-work-plugin/tree/main/plugins/aion-work
+```
+
+Then sign in to AION: in the Antigravity app, open **Customizations** → **Installed**, click **Authenticate** next to `aion-work` under **MCP Servers**, sign in in your browser and paste the code into **Enter authorization code**. In the `agy` CLI, run `/plugin`, expand `aion-work` under **Installed** and choose **Sign in**. To update, run the install command again.
 
 Start a new session after installation. Invoke the `aion-work:start` skill (in Claude Code: `/aion-work:start`) and complete the client's AION sign-in and consent flow. The server is `https://app.aionwork.com/api/mcp/work`. Never paste passwords, tokens or OAuth callback URLs into a chat or repository.
 
