@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "aion-work",
-      "version": "1.6.28",
+      "version": "1.6.29",
       "displayName": "AION WORK",
       "source": "./plugins/aion-work"
     }

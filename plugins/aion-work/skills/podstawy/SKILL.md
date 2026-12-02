@@ -10,6 +10,8 @@ Najpierw rozstrzygnij [wybór procedury](../../references/routines.md#wybór-pro
 
 Wybierz metodę według prośby, zanim zaczniesz pracę, przeczytaj jej plik obok tego i wykonaj jego kroki od pierwszego. Gdy prośba pasuje do metody, nie rób zadania z ogólnej wiedzy. Gdy pasują dwie, zapytaj jednym zdaniem, o który wynik chodzi. Tekst wpisany po nazwie koszyka jest wejściem metody.
 
+Przegląd tygodnia, przegląd miesiąca, zamknięcie sesji, higiena repo i poczta to rutyny. Przy nich jedna odpowiedź zawiera naraz krótkie zdanie do osoby o tym, co teraz zrobisz, odczyt pliku metody i [wywołania rutyny](../../references/routines.md), jedno wyszukanie narzędzi `get_profile` i `read_instruction` serwera `aion-work`, gdy aplikacja ładuje narzędzia na żądanie, oraz odczyt `AGENTS.md` folderu, jeśli nie znasz go z tej rozmowy, i sprawdzenie, czy istnieje osobisty `personalization/USER.md`; jego treść czytasz dopiero po udanym `get_profile`.
+
 - **AION onboarding** (`onboarding.md`): pierwszy przegląd AION WORK: „co potrafi AION”, „pokaż mi możliwości”.
 - **Uporządkuj sprawy** (`uporzadkuj.md`): chaos w głowie, powrót po urlopie, „co ja komu obiecałem”; „ze skrzynki” czyta maile i czaty z 60 dni.
 - **Pogłębij zadanie** (`poglebij.md`): ważne zadanie na starcie: „zaczynam ważną rzecz”, „jak zrobiłby to najlepszy specjalista”, „jak to zrobić porządnie”.
