@@ -1,6 +1,6 @@
 {
   "name": "aion-work",
-  "version": "1.6.29",
+  "version": "1.6.30",
   "description": "AION WORK: rutyny, OS-y i współpraca firmy w wielu repozytoriach, z osobistym MIND.",
   "author": {
     "name": "AION"
@@ -8,5 +8,6 @@
   "homepage": "https://app.aionwork.com/work-plugin",
   "repository": "https://github.com/automationhouse/aion-work-plugin",
   "displayName": "AION WORK",
-  "icon": "./assets/icon.png"
+  "icon": "./assets/icon.png",
+  "types": "./types/index.d.ts"
 }
