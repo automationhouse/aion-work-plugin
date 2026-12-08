@@ -41,4 +41,6 @@ Skończony zestaw najważniejszych instrukcji w `AGENTS.md` i przypisanie folder
 
 Przed oznaczeniem publikacji jako gotowej skonfiguruj bezpiecznik według [kontraktu](guard.md). Brak działającej kontroli pozostawia dostępny odczyt i edycję lokalną; nie obchodź go wysyłką przez konektor.
 
+Gdy zdalny standard repo albo higiena repo każe zainstalować kontrolę repo w repo firmy lub sejfu na GitHubie, instaluj ją według [kontraktu kontroli repo](kontrola.md). Wysyłka pliku workflow wymaga prawa `workflow` w logowaniu GitHub; odmowy nie obchodzisz innym kanałem.
+
 Kontynuuj pracę, znając wynik: właściwa kopia robocza, działający Git, potwierdzony odczyt repozytorium, dane autora wtedy, gdy potrzebne, oraz prawa zapisu/publikacji potwierdzone albo nieznane. Odróżnij zapis lokalny od zachowania pracy na GitHub.

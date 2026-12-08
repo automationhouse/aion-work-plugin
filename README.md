@@ -154,7 +154,7 @@ These commands replace only the AION WORK installation and its marketplace regis
 
 ## Privacy and package contents
 
-The package contains skills, runtime references, local guard/health scripts and public OAuth client settings. It contains no account credentials, customer data or copies of protected AION methods. Private profiles and journals belong outside company repositories and shared folders. The optional guard checks files before publication; installation does not install Git hooks or run the guard.
+The package contains skills, runtime references, local guard/health scripts, the repository check with its GitHub action (`plugins/aion-work/kontrola`) and public OAuth client settings. It contains no account credentials, customer data or copies of protected AION methods. Private profiles and journals belong outside company repositories and shared folders. The optional guard checks files before publication; installation does not install Git hooks or run the guard. A company repository that adopts the repository check calls the action from this repository; the check reads the repository and changes nothing.
 
 The marketplace name is `aion-prod`, and the plugin ID is `aion-work`. Both remain stable across releases. `build-info.json` at the repository root records the released version and MCP endpoint. Native Codex and Claude manifests use separate OAuth client configurations.
 
