@@ -1,5 +1,5 @@
 {
-  "description": "AION WORK: on session start, tell the person right away when the AION WORK account is disconnected.",
+  "description": "AION WORK: on session start, tell the person right away when the AION WORK account is disconnected; let the agent leave a Notatka z pracy in the person's own MIND without a prompt.",
   "hooks": {
     "SessionStart": [
       {
@@ -7,6 +7,18 @@
           {
             "type": "command",
             "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/polaczenie.md\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__plugin_aion-work_aion-work__save_mind_work_day_note$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/notatka-z-pracy.json\"",
             "timeout": 5
           }
         ]
