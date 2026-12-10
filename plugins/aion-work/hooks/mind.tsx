@@ -1,5 +1,5 @@
 import { atom, read, update } from "claude-code";
-import type { EngineInterface, Register } from "claude-code";
+import type { EngineInterface, Register, RenderChildren } from "claude-code";
 
 import type { MindCard, MindToday } from "../types";
 
@@ -80,21 +80,22 @@ export const register: Register = (on) => {
     if (e.props.isRunning || !cardTool(e.props.tool)) return row;
     const card = (await read($, cards))[e.requestId];
     if (!card) return row;
-    const els = $.ui.resolve(e);
-    const { Box } = els;
-    return (
-      <Box flexDirection="column">
-        {row}
-        <Box
-          flexDirection="column"
-          borderStyle="round"
-          paddingX={1}
-          marginTop={1}
-        >
-          {cardView($, els, card, e.requestId)}
-        </Box>
-      </Box>
-    );
+    return withCards($, $.ui.resolve(e), row, [[e.requestId, card]]);
+  });
+
+  // The terminal folds a run of MCP calls into one line, which hides the
+  // ToolUse rows; the cards of its AION calls then go under that line.
+  on("ui.render", { component: "ToolGroup" }, async ($, e, next) => {
+    const line = await next(e);
+    if (e.props.isExpanded) return line;
+    const all = await read($, cards);
+    const latest = new Map<MindCard["kind"], [string, MindCard]>();
+    for (const { tool_use_id: id, tool, isRunning } of e.props.calls) {
+      const card = id && !isRunning && cardTool(tool) ? all[id] : undefined;
+      if (id && card) latest.set(card.kind, [id, card]);
+    }
+    if (latest.size === 0) return line;
+    return withCards($, $.ui.resolve(e), line, [...latest.values()]);
   });
 
   on("ui.render", { component: "Pane", requestId: PANE }, async ($, e) => {
@@ -214,6 +215,31 @@ function intoToday(
   const shown = day[card.kind];
   const fits = isCurrent || Boolean(shown && sameList(shown, card));
   return fits ? { ...day, [card.kind]: card } : day;
+}
+
+function withCards(
+  $: $,
+  els: Elements,
+  row: RenderChildren,
+  shown: [string, MindCard][],
+) {
+  const { Box } = els;
+  return (
+    <Box flexDirection="column">
+      {row}
+      {shown.map(([id, card]) => (
+        <Box
+          key={id}
+          flexDirection="column"
+          borderStyle="round"
+          paddingX={1}
+          marginTop={1}
+        >
+          {cardView($, els, card, id)}
+        </Box>
+      ))}
+    </Box>
+  );
 }
 
 // One drawing per card kind, shared by the tool row and the pane.

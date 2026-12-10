@@ -3,7 +3,7 @@
     "aion-work": {
       "url": "https://app.aionwork.com/api/mcp/work",
       "headers": {
-        "X-AION-Plugin-Version": "1.6.32",
+        "X-AION-Plugin-Version": "1.6.33",
         "X-AION-Plugin-Host": "antigravity"
       },
       "oauth": {
