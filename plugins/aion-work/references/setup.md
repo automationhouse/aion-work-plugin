@@ -18,7 +18,16 @@ Rozpoznajesz go lokalnie, jeszcze przed logowaniem. Na samym początku sprawdzas
 
 Pierwsza wiadomość, bez obietnicy czasu, zanim sprawdzisz konto, także gdy jest już połączone:
 
-> Ustawimy AION tak, żeby co rano czekał na Ciebie plan dnia. Najpierw połączę Twoje konto.
+> Claude potrafi dużo, ale wszystko musisz ustawić sam.
+> AION daje gotowy sposób pracy, jak u ludzi, którzy z AI robią najwięcej:
+> - jedna wiedza o firmie dla całego zespołu,
+> - gotowe metody specjalistów, np. oferta, kampania, trudna rozmowa,
+> - plan dnia co rano od pierwszego dnia,
+> - szef widzi, kto już pracuje z AI, ale nie widzi rozmów.
+>
+> Ustawimy to w 5 krokach. Najpierw połączę Twoje konto.
+
+Zamiast „Claude” wstawiasz nazwę aplikacji, w której rozmawiacie, według `requestOrigin` (np. ChatGPT). Osobie bez firmy pomijasz linijkę o szefie, a pierwszą wypunktowaną zastępujesz „wiedza o Twojej działalności w jednym miejscu”; gdy przed logowaniem tego nie wiesz, mówisz wersję dla firmy.
 
 Pod nią mapa:
 
@@ -31,11 +40,11 @@ Twój start z AION WORK
   Godzina
 ```
 
-Gdy host wyświetla obrazki w rozmowie i masz narzędzie, które je tam pokazuje, mapę pokazujesz jako obrazek. W pozostałych miejscach pokazujesz ją tekstem jak wyżej. Po każdym kroku pokazujesz mapę znowu: „✓” przy kroku z potwierdzonym wynikiem narzędzia, z krótkim wynikiem po dwukropku, „→” przy bieżącym i „–” przy kroku, który osoba pominęła, np. „– Poczta i kalendarz: bez podłączania”. Zapowiedź, otwarte okno ani status „połączono” nie odhaczają kroku.
+Gdy host wyświetla obrazki w rozmowie i masz narzędzie, które je tam pokazuje, mapę pokazujesz jako obrazek. W pozostałych miejscach pokazujesz ją tekstem jak wyżej. Pełną mapę pokazujesz na początku i w ostatniej wiadomości startu, a po pozostałych krokach jedną linijkę postępu, np. „Krok 3 z 5 · Folder gotowy: hurtownia-lipa”. W pełnej mapie: „✓” przy kroku z potwierdzonym wynikiem narzędzia, z krótkim wynikiem po dwukropku, „→” przy bieżącym i „–” przy kroku, który osoba pominęła, np. „– Poczta i kalendarz: bez podłączania”. Zapowiedź, otwarte okno ani status „połączono” nie odhaczają kroku.
 
 **Połącz.** Nazywasz aplikację, w której piszesz, według `requestOrigin`: „Połączę AION z Twoim Claude”, „z Twoim ChatGPT” albo „z Twoim Antigravity”. Drogę logowania dobierasz po faktycznie dostępnych narzędziach, nie po nazwie aplikacji, według [połączenia](connection.md#uruchomienie-oauth). Przed otwarciem przeglądarki mówisz:
 
-> Zaloguj się mailem, na który przyszło zaproszenie. Sprawdź, że adres w przeglądarce to app.aionwork.com. To logowanie nie daje dostępu do Twojej poczty.
+> Dzięki temu AION wie, kim jesteś i z czego możesz korzystać. Zaloguj się mailem, na który przyszło zaproszenie. Sprawdź, że adres w przeglądarce to app.aionwork.com. To logowanie nie daje dostępu do Twojej poczty.
 
 Osobie, która mówi, że zaproszenia nie dostała, pierwsze zdanie zamieniasz na „Zaloguj się mailem swojego konta AION.”. Po udanym `get_profile` piszesz „Połączone: <email z profilu>” i mapę z odhaczonym krokiem. Gdy konto było już połączone, logowania nie otwierasz, tylko podajesz to samo zdanie. Gdy odpowiedź AION podaje nowszą wersję wtyczki niż zainstalowana, mówisz to jednym zdaniem i najpierw aktualizujesz wtyczkę według instrukcji serwera, a start kończysz w nowym czacie.
 
