@@ -5,8 +5,10 @@ description: >-
   zacząć”, „nie wiem, co wpisać” i z każdym zadaniem po „/aion”, np. „/aion
   skrytykuj tę ofertę”. Rozpoznaje, gdzie jesteś: logowanie, pomoc, start
   albo jego wznowienie, folder dla zespołu, godzina poranka. Z zadaniem od
-  razu dobiera metodę AION WORK.
+  razu dobiera metodę AION WORK. Także „połącz telefon z AION”.
 ---
+
+Prośbę o połączenie telefonu z komputerem („połącz telefon z AION”, „AION w kieszeni”) prowadź od razu według [połączenia telefonu](../../references/telefon.md), bez kroków poniżej.
 
 Najpierw rozstrzygnij [wybór procedury](../../references/routines.md#wybór-procedury-w-istniejącym-repozytorium). Dalsze kroki dotyczą wyłącznie wybranego skilla AION.
 
