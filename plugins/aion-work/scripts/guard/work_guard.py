@@ -112,12 +112,14 @@ class Guard:
         require(result.returncode == 0, "git_read_failed")
         return data
 
-    def path(self, path):
+    def path(self, path, mode):
         parts = path.replace("\\", "/").casefold().split("/")
         require(not any(part in {item.casefold() for item in self.policy["blockedComponents"]} for part in parts), "blocked_folder", path)
         normalized = "/".join(parts)
         require(not any(normalized == item or normalized.endswith("/" + item) for item in self.policy["credentialPaths"]), "credential_file", path)
-        require(not any(part.startswith(tuple(self.policy["blockedPrefixes"])) for part in parts), "environment_file", path)
+        is_template = mode in ("100644", "100755") and path.rsplit("/", 1)[-1] == ".env.example"
+        prefix_parts = parts[:-1] if is_template else parts
+        require(not any(part.startswith(tuple(self.policy["blockedPrefixes"])) for part in prefix_parts), "environment_file", path)
         require(parts[-1] not in self.policy["privateKeyNames"], "private_key_file", path)
         require(not parts[-1].endswith(tuple(self.policy["privateKeySuffixes"])), "private_key_file", path)
 
@@ -164,7 +166,7 @@ class Guard:
     def entry(self, mode, oid, path):
         self.entries += 1
         require(self.entries <= MAX_ENTRIES, "entry_limit")
-        self.path(path)
+        self.path(path, mode)
         # Gitlinks contain only an object ID; do not read a submodule's working copy.
         if mode == "160000":
             self.skipped[path] = "submodule"
