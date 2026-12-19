@@ -1,11 +1,11 @@
 ---
 name: aion
 description: >-
-  AION: jedno wejście AION WORK. Na „/aion”, „AION”, „co dalej”, „od czego
+  AION: jedno wejście do AION. Na „/aion”, „AION”, „co dalej”, „od czego
   zacząć”, „nie wiem, co wpisać” i z każdym zadaniem po „/aion”, np. „/aion
   skrytykuj tę ofertę”. Rozpoznaje, gdzie jesteś: logowanie, pomoc, start
   albo jego wznowienie, folder dla zespołu, godzina poranka. Z zadaniem od
-  razu dobiera metodę AION WORK. Także „połącz telefon z AION”.
+  razu dobiera metodę AION. Także „połącz telefon z AION”.
 ---
 
 Prośbę o połączenie telefonu z komputerem („połącz telefon z AION”, „AION w kieszeni”) prowadź od razu według [połączenia telefonu](../../references/telefon.md), bez kroków poniżej.

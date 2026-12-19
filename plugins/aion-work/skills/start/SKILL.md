@@ -1,7 +1,7 @@
 ---
 name: start
 description: >-
-  AION start: połącz i ustaw AION WORK w nowym folderze albo po zaproszeniu do firmy, aż do pierwszego planu dnia, na „AION start”, „/aion-start” albo jawny wybór. Tu też AION chmura: kopia folderu na GitHubie albo folder firmy dla zespołu („przenieś do chmury”, „chcę wpuścić zespół”, stare „AION prepare”). Zwykłe zadanie, wznowienie pracy i pytanie o możliwości nie uruchamiają ustawiania.
+  AION start: połącz i ustaw AION w nowym folderze albo po zaproszeniu do firmy, aż do pierwszego planu dnia, na „AION start”, „/aion-start” albo jawny wybór. Tu też AION chmura: kopia folderu na GitHubie albo folder firmy dla zespołu („przenieś do chmury”, „chcę wpuścić zespół”, stare „AION prepare”). Zwykłe zadanie, wznowienie pracy i pytanie o możliwości nie uruchamiają ustawiania.
 ---
 
 # AION start i AION chmura

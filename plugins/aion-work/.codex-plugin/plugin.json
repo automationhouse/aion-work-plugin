@@ -1,7 +1,7 @@
 {
   "name": "aion-work",
-  "version": "1.6.44",
-  "description": "AION WORK: rutyny, OS-y i współpraca firmy w wielu repozytoriach, z osobistym MIND.",
+  "version": "1.6.45",
+  "description": "Wtyczka AION MIND na komputer: rutyny, metody i współpraca firmy w wielu repozytoriach, z Twoim MIND, który masz też w aplikacji na telefonie.",
   "author": {
     "name": "AION"
   },
@@ -14,7 +14,7 @@
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png",
     "shortDescription": "Twój asystent codziennej pracy",
-    "longDescription": "AION WORK łączy codzienne rutyny, metody OS, prywatny MIND i Company Context z pracą zespołową w wielu repozytoriach lub udostępnionych folderach. Dostęp dla członków firm AION i osób z uprawnieniem abonamentowym.",
+    "longDescription": "Wtyczka na komputer z planu AION MIND. Łączy codzienne rutyny, metody OS, prywatny MIND i Company Context z pracą zespołową w wielu repozytoriach lub udostępnionych folderach. Ten sam plan obejmuje aplikację AION MIND na telefon. Dostęp dla członków firm AION i osób z abonamentem.",
     "developerName": "AION",
     "category": "Productivity",
     "capabilities": [
