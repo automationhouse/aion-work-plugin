@@ -68,7 +68,7 @@ Narzędzia osobistego MIND i importu Company Context nie przyjmują `teamId`; ni
 
 ## Pomoc AION
 
-Zgłoszenie do pomocy AION WORK idzie formularzem pomocy AION, tym samym co w panelu app.aionwork.com. Zgłoszenie trafia do zespołu pomocy, który odpowiada w ciągu 24 godzin. Gdy formularz się nie otwiera, zapasem jest mail na support@automation.house. Sprawy AION MIND idą na hello@aionmind.com.
+Każde zgłoszenie do AION, także o aplikacji na telefonie, idzie formularzem pomocy AION, tym samym co w aplikacji i w panelu. Zgłoszenie trafia do zespołu pomocy, który odpowiada w ciągu 24 godzin. Innego kanału kontaktu nie podawaj: gdy link z wypełnionymi polami się nie otwiera, podaj sam adres formularza.
 
 Zgłoszenie jest ostatnim krokiem. Gdy działa połączenie z AION, najpierw rozpoznaj i napraw problem według metody `pomoc.md` (skill [help](../skills/help/SKILL.md)). Ta sekcja wystarcza sama, gdy połączenia nie da się naprawić albo metody nie ma w bazie.
 
