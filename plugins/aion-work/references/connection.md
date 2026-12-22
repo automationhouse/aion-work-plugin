@@ -77,12 +77,12 @@ Rozpoznaj, kto może pomóc. Brak przydziału modułu, zaproszenia do firmy albo
 Przygotuj użytkownikowi link do formularza z wypełnionymi polami i tekst do pola „Szczegóły zgłoszenia”, którego link nie wypełnia. Link składasz z adresu `https://forms.clickup.com/24433538/f/q9mw2-664775/D7QTIEJQGWVJ8FRFKE` i parametrów zakodowanych jak w adresie URL:
 
 - `Temat zgłoszenia`: jedno zdanie o problemie;
-- `Aplikacja`: `AION WORK`;
+- `Gdzie pojawił się problem?`: `Wtyczka na komputer (Codex/Claude)`, a gdy problem dotyczy aplikacji na telefonie: `Aplikacja na telefon (iOS/Android)`;
 - `Kategoria zgłoszenia`: `Technical Bugs / App Errors`, przy płatności `Billing & Subscriptions`, w innej sprawie `Other / General Inquiry`;
 - `E-mail kontaktowy` i `email`: e-mail konta AION z `get_profile`; `user_id`: jego identyfikator, gdy jest znany;
 - `source`: `work-plugin`; `app_version`: wersja wtyczki z manifestu; `os_version`: system i jego wersja.
 
-Nie dodawaj innych parametrów: formularz odrzuca wartość spoza swojej listy. Tekst szczegółów zawiera firmę, aplikację (Claude Code albo Codex), krok, dokładny kod błędu, na przykład `work.mcp.errors.subscriptionRequired`, co już sprawdziłeś i co nie pomogło. Nie dołączaj treści firmy, plików, rozmów, haseł, tokenów ani kodów logowania. Pokaż link i tekst; formularz wysyła użytkownik. Otwórz link w przeglądarce, jeśli host to umożliwia i użytkownik się zgodzi.
+Nie dodawaj innych parametrów, a wartości wpisuj dokładnie jak wyżej: wartość spoza listy formularz zostawia pustą. Tekst szczegółów zawiera firmę, aplikację (Claude Code albo Codex), krok, dokładny kod błędu, na przykład `work.mcp.errors.subscriptionRequired`, co już sprawdziłeś i co nie pomogło. Nie dołączaj treści firmy, plików, rozmów, haseł, tokenów ani kodów logowania. Pokaż link i tekst; formularz wysyła użytkownik. Otwórz link w przeglądarce, jeśli host to umożliwia i użytkownik się zgodzi.
 
 Kody błędów serwera znaczą:
 
