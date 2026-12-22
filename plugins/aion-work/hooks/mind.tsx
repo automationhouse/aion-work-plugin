@@ -3,10 +3,10 @@ import type { EngineInterface, Register, RenderChildren } from "claude-code";
 
 import type { MindCard, MindToday } from "../types";
 
-// The Mój MIND cards in Claude Code: a card under an AION WORK tool row, the
-// "Dziś" pane (a small widget on the desktop app) and /dzis. The server offers
-// the hub tools only to people with the hub flag, so without them this mod
-// draws and registers nothing.
+// The Mój MIND cards in Claude Code: a card under an AION WORK tool row and the
+// "Dziś" pane. Dziś shows private goals, so only /dzis opens it or loads its
+// data. The server offers the hub tools only to people with the hub flag, so
+// without them this mod draws and registers nothing.
 
 const PANE = "aion-dzis";
 const HUB_TOOL = "list_mind_daily_goals";
@@ -46,6 +46,13 @@ export const register: Register = (on) => {
     return started;
   });
 
+  // /clear empties $.state and raises no session.start after it.
+  on("session.end", async ($, e, next) => {
+    const ended = await next(e);
+    if (e.reason === "clear") await $.ui.close({ id: PANE });
+    return ended;
+  });
+
   on("tool.call", async ($, e, next) => {
     const result = await next(e);
     const tool = cardTool(String(e.tool));
@@ -65,12 +72,12 @@ export const register: Register = (on) => {
 
   on("command.run", { command: "dzis" }, async ($) => {
     const isOpen = (await $.ui.panes()).some((pane) => pane.id === PANE);
-    if (isOpen && !isWidget) {
+    if (isOpen) {
       await $.ui.close({ id: PANE });
       return { text: "Panel Dziś schowany." };
     }
+    if (!(await read($, server))) await connectHubOnce($);
     await loadToday($);
-    isWidget = false;
     await $.ui.open({ id: PANE, title: "Dziś" });
     return { text: "Panel Dziś otwarty." };
   });
@@ -107,10 +114,8 @@ export const register: Register = (on) => {
   });
 };
 
-// session.start and a first card can both connect; /dzis and the pane go up once.
+// session.start and a first card can both connect; /dzis goes up once.
 let connecting: Promise<void> | undefined;
-// $.ui.panes() does not say the seat, so /dzis on the start widget expands it.
-let isWidget = false;
 
 function connectHubOnce($: $) {
   connecting ??= connectHub($).finally(() => {
@@ -134,12 +139,6 @@ async function connectHub($: $) {
     description: "Pokaż albo schowaj Dziś z AION MIND",
     immediate: true,
   });
-  // The widget starts small, so a shared screen shows little of MIND.
-  const surfaces = await $.session.surfaces();
-  if (!surfaces.includes("desktop")) return;
-  await loadToday($);
-  isWidget = true;
-  await $.ui.open({ id: PANE, title: "Dziś", placement: "widget" });
 }
 
 async function loadToday($: $) {
