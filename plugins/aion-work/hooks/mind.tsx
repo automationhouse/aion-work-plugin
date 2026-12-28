@@ -4,9 +4,9 @@ import type { EngineInterface, Register, RenderChildren } from "claude-code";
 import type { MindCard, MindToday } from "../types";
 
 // The Mój MIND cards in Claude Code: a card under an AION WORK tool row and the
-// "Dziś" pane. Dziś shows private goals, so only /dzis opens it or loads its
-// data. The server offers the hub tools only to people with the hub flag, so
-// without them this mod draws and registers nothing.
+// "Dziś" pane. Dziś shows private goals, so only /mind today opens it or loads
+// its data. The server offers the hub tools only to people with the hub flag,
+// so without them this mod draws nothing and leaves /mind today to the skill.
 
 const PANE = "aion-dzis";
 const HUB_TOOL = "list_mind_daily_goals";
@@ -23,6 +23,36 @@ const CARD_TOOLS = new Set([
   "list_mind_priorities",
   "list_mind_milestones",
 ]);
+
+// The names these skills had before they were English. Claude Code has no alias
+// for a skill, so each stays as a command outside the menu that asks for the
+// skill in words: a mod cannot start another command.
+const OLD_NAMES = {
+  herodot: {
+    skill: "mind-herodotus",
+    ask: "Chcę zrobić refleksję z Herodotem z AION MIND.",
+  },
+  strateg: {
+    skill: "mind-strategist",
+    ask: "Chcę porozmawiać ze Strategiem z AION MIND.",
+  },
+  empatia: {
+    skill: "mind-empathy",
+    ask: "Chcę porozmawiać z Empatią z AION MIND.",
+  },
+  kowal: {
+    skill: "mind-blacksmith",
+    ask: "Chcę porozmawiać z Kowalem Produktywności z AION MIND.",
+  },
+  trenerka: {
+    skill: "mind-coach",
+    ask: "Chcę porozmawiać z Trenerką mentalną z AION MIND.",
+  },
+  podstawy: { skill: "basics", ask: "Uruchom aion-work:basics." },
+};
+// A command.run hook hears every command of that name, also the person's own,
+// so the mod answers only the names Claude Code let it register.
+const registeredNames = new Set<string>();
 
 const server = atom({ plugin: "aion-work", key: "server" } as const, null);
 const cards = atom(
@@ -42,6 +72,11 @@ type Elements = ReturnType<$["ui"]["resolve"]>;
 export const register: Register = (on) => {
   on("session.start", async ($, e, next) => {
     const started = await next(e);
+    await Promise.all(
+      Object.entries(OLD_NAMES).map(([name, { skill }]) =>
+        registerHidden($, name, skill),
+      ),
+    );
     void connectHubOnce($);
     return started;
   });
@@ -70,17 +105,34 @@ export const register: Register = (on) => {
     return result;
   }).catch(($, e, next) => next(e));
 
-  on("command.run", { command: "dzis" }, async ($) => {
-    const isOpen = (await $.ui.panes()).some((pane) => pane.id === PANE);
-    if (isOpen) {
-      await $.ui.close({ id: PANE });
-      return { text: "Panel Dziś schowany." };
-    }
-    if (!(await read($, server))) await connectHubOnce($);
-    await loadToday($);
-    await $.ui.open({ id: PANE, title: "Dziś" });
-    return { text: "Panel Dziś otwarty." };
+  on("command.run", { command: "aion-work:mind" }, async ($, e, next) => {
+    if (e.args.trim().toLowerCase() !== "today") return next(e);
+    const text = await toggleToday($);
+    return text ? { text } : next(e);
   });
+
+  on("command.run", { command: "dzis" }, async ($, e, next) => {
+    if (!registeredNames.has(e.command)) return next(e);
+    const text = (await toggleToday($)) ?? "";
+    return { text: `${text} ${renamed("mind today")}`.trim() };
+  });
+
+  for (const [command, { skill, ask }] of Object.entries(OLD_NAMES)) {
+    on("command.run", { command }, async ($, e, next) => {
+      if (!registeredNames.has(command)) return next(e);
+      const text = `${ask} ${e.args}`.trim();
+      const consent = `Typed /${command}`;
+      // Refused where Claude Code cannot tell that the person typed it.
+      const isStarted = await $.prompt
+        .submit({ text, asUser: true, consent })
+        .then(
+          () => true,
+          () => false,
+        );
+      const hint = isStarted ? "" : " Wpisz ją, żeby zacząć.";
+      return { text: `${renamed(skill)}${hint}` };
+    });
+  }
 
   on("ui.render", { component: "ToolUse" }, async ($, e, next) => {
     const row = await next(e);
@@ -114,6 +166,42 @@ export const register: Register = (on) => {
   });
 };
 
+function renamed(name: string) {
+  return `Ta komenda nazywa się teraz /${name}.`;
+}
+
+// Refused when the person has a command of their own under that name.
+async function registerHidden($: $, name: string, skill: string) {
+  await $.command
+    .register({
+      name,
+      description: renamed(skill),
+      isHidden: true,
+      // The other apps list hidden commands too.
+      isTerminalOnly: true,
+    })
+    .then(
+      () => registeredNames.add(name),
+      () => registeredNames.delete(name),
+    );
+}
+
+/** Opens or closes Dziś; null when the account or the app cannot show it. */
+async function toggleToday($: $) {
+  const isOpen = (await $.ui.panes()).some((pane) => pane.id === PANE);
+  if (isOpen) {
+    await $.ui.close({ id: PANE });
+    return "Panel Dziś schowany.";
+  }
+  if (!(await read($, server))) await connectHubOnce($);
+  if (!(await read($, server))) return null;
+  await loadToday($);
+  const { isPlaced } = await $.ui.open({ id: PANE, title: "Dziś" });
+  if (isPlaced) return "Panel Dziś otwarty.";
+  await $.ui.close({ id: PANE });
+  return null;
+}
+
 // session.start and a first card can both connect; /dzis goes up once.
 let connecting: Promise<void> | undefined;
 
@@ -134,11 +222,7 @@ async function connectHub($: $) {
   );
   if (!hasHub) return;
   await update($, server, () => connected.server);
-  await $.command.register({
-    name: "dzis",
-    description: "Pokaż albo schowaj Dziś z AION MIND",
-    immediate: true,
-  });
+  await registerHidden($, "dzis", "mind today");
 }
 
 async function loadToday($: $) {

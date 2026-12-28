@@ -1,7 +1,7 @@
 ---
-name: strateg
+name: mind-strategist
 description: >-
-  Strateg z AION MIND: pomaga zobaczyć sedno dylematu i wybrać kierunek.
+  Prywatne · Strateg z AION MIND: pomaga zobaczyć sedno dylematu i wybrać kierunek.
 disable-model-invocation: true
 ---
 

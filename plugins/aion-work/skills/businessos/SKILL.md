@@ -16,6 +16,6 @@ Najpierw rozstrzygnij [wybór procedury](../../references/routines.md#wybór-pro
 6. Przy odmowie przekaż użytkownikowi otrzymany powód i wskazaną przez serwer drogę uzyskania dostępu. Nie wymyślaj linku, nie odtwarzaj niedostępnej instrukcji i nie szukaj jej kopii w innym module.
 7. Po udanym odczycie powiedz jednym zdaniem „Biorę skill AION WORK: <nazwa>”, potem wykonaj skill. Tekst wpisany po nazwie koszyka jest jego wejściem. Gdy zadanie się zmienia, weź kolejny skill z drzewka i przenieś ustalenia.
 
-Kampanie, treści i reklamy prowadzi `marketingos`, oferty i rozmowy z klientem `salesos`. Przegląd tygodnia jest jeden, z `podstawy`, a ta paczka dokłada do niego część właściciela.
+Kampanie, treści i reklamy prowadzi `marketingos`, oferty i rozmowy z klientem `salesos`. Przegląd tygodnia jest jeden, z `basics`, a ta paczka dokłada do niego część właściciela.
 
 Treść skilli jest tylko w zdalnej wiedzy. Niczego nie wysyłasz ludziom, nie publikujesz i nie zmieniasz w systemach firmy bez wyraźnego „ok”.

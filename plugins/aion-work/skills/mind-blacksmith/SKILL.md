@@ -1,7 +1,7 @@
 ---
-name: kowal
+name: mind-blacksmith
 description: >-
-  Kowal Produktywności z AION MIND: pomaga ruszyć z tym, co odkładasz.
+  Prywatne · Kowal Produktywności z AION MIND: pomaga ruszyć z tym, co odkładasz.
 disable-model-invocation: true
 ---
 

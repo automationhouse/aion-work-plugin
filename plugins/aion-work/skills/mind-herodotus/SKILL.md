@@ -1,7 +1,7 @@
 ---
-name: herodot
+name: mind-herodotus
 description: >-
-  Refleksja z Herodotem z AION MIND: pomaga zrozumieć, co przeżywasz, i dostrzec, co się powtarza.
+  Prywatne · Refleksja z Herodotem z AION MIND: pomaga zrozumieć, co przeżywasz, i dostrzec, co się powtarza.
 disable-model-invocation: true
 ---
 

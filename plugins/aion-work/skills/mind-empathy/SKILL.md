@@ -1,7 +1,7 @@
 ---
-name: empatia
+name: mind-empathy
 description: >-
-  Empatia z AION MIND: pomaga nazwać, co czujesz, i zrozumieć, czego potrzebujesz.
+  Prywatne · Empatia z AION MIND: pomaga nazwać, co czujesz, i zrozumieć, czego potrzebujesz.
 disable-model-invocation: true
 ---
 

@@ -1,7 +1,7 @@
 ---
-name: trenerka
+name: mind-coach
 description: >-
-  Trenerka mentalna z AION MIND: pomaga zatrzymać się przy przebodźcowaniu i znaleźć przestrzeń na odpoczynek.
+  Prywatne · Trenerka mentalna z AION MIND: pomaga zatrzymać się przy przebodźcowaniu i znaleźć przestrzeń na odpoczynek.
 disable-model-invocation: true
 ---
 
