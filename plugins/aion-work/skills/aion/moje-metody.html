@@ -1,0 +1,65 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
+#mm{background:#0b0a08!important;color:#f4f3ee!important;border-radius:16px;padding:28px;font:400 15px/1.4 'Instrument Sans',system-ui,sans-serif}
+#mm .mm-t{font:400 44px/1 'Instrument Serif',Georgia,serif;color:#f4f3ee!important}
+#mm .mm-t em{color:#d3ba99!important}
+#mm .mm-m{color:#cdbb9f!important;font-size:14px;font-weight:400}
+#mm .mm-n{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+#mm .mm-v{display:grid}
+#mm .mm-v>div{grid-area:1/1;visibility:hidden;min-width:0}
+#mm .mm-v>div.mm-on{visibility:visible}
+#mm .mm-d{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:24px;padding:16px 20px;border:1px solid #d3ba99;border-radius:12px}
+#mm .mm-d b{display:block;font:400 28px/1.15 'Instrument Serif',Georgia,serif;color:#f4f3ee!important}
+#mm .mm-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;font-size:16px;font-weight:500;color:#f4f3ee!important}
+#mm .mm-h .mm-m{white-space:nowrap}
+#mm .mm-g{display:grid;gap:8px}
+#mm .mm-w{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+#mm .mm-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px 12px;margin:24px 0 12px}
+#mm .mm-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 20px;margin-top:20px}
+#mm button{all:unset;box-sizing:border-box;min-height:44px;padding:8px 12px;border-radius:10px;font:500 14px/1.25 'Instrument Sans',system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1px dashed #a08c6e;color:#f4f3ee!important}
+#mm button small{font-size:13px;font-weight:400;color:#cdbb9f!important}
+#mm button.mm-tak{background:#d3ba99!important;border:1px solid #d3ba99;color:#17130c!important}
+#mm button.mm-tak small{color:#3d3222!important}
+#mm .mm-n button{border:1px solid #5a4d3a;border-radius:22px;padding:8px 16px}
+#mm .mm-n button[aria-pressed=true]{border-color:#d3ba99;color:#d3ba99!important}
+#mm button:disabled{cursor:default;border-color:#5a4d3a}
+#mm button:not(:disabled):hover{border-color:#f4f3ee}
+#mm button:focus-visible{outline:2px solid #f4f3ee;outline-offset:2px}
+</style>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Moje metody AION: czego już używasz, czego jeszcze nie i jedna rzecz na dziś</h2>
+<div id="mm"><div class="mm-t">Moje <em>metody</em></div></div>
+<script>
+(()=>{
+const U={},PLAN=true,BEZ=[];
+const T=[["Uporządkuj","uporzadkuj","uporządkuj sprawy. Najpierw zapytaj mnie, co mam w głowie"],["Rozwiąż","poglebij","rozwiąż mój problem. Najpierw zapytaj mnie, co się dzieje"],["Skrytykuj","skrytykuj","skrytykuj mój tekst albo plan. Najpierw poproś mnie o niego"],["Uprość","wytlumacz","uprość mój tekst. Najpierw poproś mnie o niego"],["Koniec","done","koniec"]];
+const RU=[["Poranek","poranek","zaplanuj mi dzień"],["Koniec dnia","koniec-dnia","zamknij dzień"],["Tydzień","tydzien","podsumuj tydzień"],["Miesiąc","miesiac","podsumuj miesiąc"]];
+const P=[["Sprzedaż","salesos",[["Business Developer",[["research-klienta","Rozpoznanie klienta","sprawdź tę firmę przed naszą rozmową"],["lead-scoring","Kwalifikacja","oceń, czy warto rozmawiać z tym klientem"],["mapa-rozmowy","Plan rozmowy","ułóż mi plan rozmowy z nowym klientem"],["outreach","Pierwszy kontakt","napisz pierwszą wiadomość do tej firmy"]]],["Closer",[["fireflies","Dane ze spotkań","wyciągnij ustalenia z nagrania rozmowy z klientem"],["analiza-rozmowy","Analiza rozmowy","przeanalizuj moją ostatnią rozmowę z klientem"],["diagnoza-strategiczna","Diagnoza","ustal, czego ten klient naprawdę potrzebuje"],["obiekcje","Obiekcje","klient mówi, że za drogo. Co odpisać?"],["rytm-dzienny","Dzień handlowca","do kogo mam dziś zadzwonić?"]]],["Offer Specialist",[["filary-wartosci","Filary wartości","dlaczego ten klient ma wybrać nas?"],["generator-oferty","Oferta","napisz ofertę dla tego klienta"]]],["Sales Manager",[["pipeline-forecast","Prognoza","które szanse domkniemy w tym miesiącu?"],["analiza-jakosci","Jakość rozmowy","oceń, jak handlowiec poprowadził tę rozmowę"],["coaching-rozmowy","Informacja zwrotna","przygotuj informację zwrotną dla handlowca"],["sparing-menedzerski","Sparing","sprawdź moją decyzję w sprawie zespołu sprzedaży"]]]]],["Marketing","marketingos",[["Marketing Strategist",[["strategia-marketingowa","Strategia","do kogo i z czym mamy iść w tym kwartale?"],["analiza-konkurencji","Konkurencja","co robi teraz nasza konkurencja?"]]],["Copywriter",[["pisanie-tresci","Pisanie treści","napisz posta o tym, co dziś zrobiliśmy"],["planowanie-publikacji","Plan publikacji","ułóż plan postów na przyszły tydzień"],["jezyk-marki","Język marki","opisz, jak mówi nasza marka"]]],["Art Director",[["kreacja","Kreacja","przygotuj grafikę do tego posta"],["design-system","Design system","zbierz nasze kolory i zasady wyglądu"]]],["Performance Marketer",[["meta-ads","Meta Ads","sprawdź reklamy na Facebooku"],["google-ads","Google Ads","sprawdź kampanie w Google"],["analityka","Analityka","dlaczego liczby w raportach się nie zgadzają?"],["optymalizacja-landing-page","Landing page","co poprawić na tej stronie, żeby więcej osób pisało?"],["raport-zmian","Raport zmian","co zmieniliśmy w reklamach i co to dało?"]]]]],["Obsługa klienta","customeros",[["Onboarding Manager",[["business-outcome","Cel klienta","ustal z klientem cel i po czym poznamy sukces"],["onboarding-kit","Pierwsze sto dni","zaplanuj start z nowym klientem"]]],["Account Manager",[["client-communication","Komunikacja","odpisz klientowi na trudną wiadomość"],["progress-report","Raport postępów","przygotuj raport dla klienta"],["status-meeting","Spotkanie statusowe","przygotuj mnie do spotkania z klientem"],["handover","Przekazanie klienta","przekaż klienta nowemu opiekunowi"],["portfolio-triage","Portfel klientów","którym klientem mam się dziś zająć?"]]],["Expansion Manager",[["relationship-deepening","Rozwój relacji","któremu klientowi możemy dziś pomóc bardziej?"],["advocacy-program","Polecenia","kogo z klientów poprosić dziś o polecenie i co napisać?"]]],["Retention Manager",[["churn-analysis","Ryzyko odejścia","który klient może odejść?"],["incident-recovery","Po incydencie","popełniliśmy błąd u klienta. Jak to naprawić?"]]]]],["Szef firmy","businessos",[["Business Strategist",[["sprawdzenie-strategii","Test strategii","sprawdź, czy nasza strategia ma słabe punkty"],["audyt-modelu-biznesowego","Model biznesowy","na czym naprawdę zarabia nasza firma?"],["strategia-cenowa","Strategia cenowa","czy nasze ceny mają sens?"],["negocjacje","Negocjacje","przygotuj mnie do negocjacji z dostawcą"]]],["Operations Manager",[["skan-procesu","Skan procesu","gdzie ten proces się zacina?"],["instrukcja-procesu","Instrukcja procesu","opisz ten proces dla zespołu"],["audyt-spotkan","Audyt spotkań","z których stałych spotkań mogę zrezygnować?"],["zakres-projektu","Zakres projektu","ustal, co wchodzi w ten projekt, a co nie"]]],["People Manager",[["ocena-pracownika","Ocena pracownika","przygotuj ocenę pracownika"],["trudna-rozmowa","Trudna rozmowa","przygotuj mnie do trudnej rozmowy z pracownikiem"],["skan-zdrowia-zespolu","Zdrowie zespołu","co się psuje w moim zespole?"],["filtr-rekrutacyjny","Rekrutacja","kogo zatrudnić najpierw?"],["projektowanie-organizacji","Role w firmie","kto za co powinien odpowiadać w firmie?"],["delegowanie","Delegowanie","co mam komuś oddać i jak to zlecić?"]]],["Finance Manager",[["rachunek-zyskow-i-strat","Rachunek wyników","gdzie uciekają nam pieniądze?"],["przeplywy-i-budzet","Przepływy","czy wystarczy nam gotówki na trzy miesiące?"],["ekonomia-jednostkowa","Zysk na kliencie","ile zarabiamy na jednym kliencie?"],["panel-wskaznikow-finansowych","Wskaźniki","które liczby mam sprawdzać co tydzień?"]]],["Cała firma",[["przeglad-tygodnia-ceo","Przegląd tygodnia CEO","podsumuj tydzień całej firmy"]]]]]];
+const R=document.getElementById('mm'),E=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const wyslij=z=>{z='AION, '+z;if(typeof window.sendPrompt==='function')window.sendPrompt(z);else if(window.openai&&window.openai.sendFollowUpMessage)window.openai.sendFollowUpMessage({prompt:z,title:'Wysłać do AION?'})};
+const dzis=new Date().setHours(0,0,0,0);
+const st=(...p)=>{const d=p.map(x=>U[x]).filter(Boolean).sort().pop();if(!d)return 0;const t=new Date(d+'T00:00');return Math.round((dzis-t)/864e5)<=30?1:'ostatnio '+t.toLocaleDateString('pl-PL',{day:'numeric',month:'long'})};
+const SL={salesos:'sprzedaż',marketingos:'marketing',customeros:'klienci',businessos:'szef firmy'};
+const sc=(m,s)=>m+(m==='salesos'||m==='customeros'?'/procedures/'+s+'.md':'/'+s+'/SKILL.md');
+const techniki=T.map(([n,s,z])=>[n,st('skille/'+s+'.md',s==='done'?'rutyny/koniec-dnia.md':''),z]),rutyny=PLAN?RU.map(([n,s,z])=>[n,st('rutyny/'+s+'.md'),z]):[];
+const paczki=P.map(([n,m,a])=>[n,PLAN&&!BEZ.includes(m)?'':m==='businessos'?'W planie firmowym.':PLAN?'Zamknięta na Twoim koncie.':'W planie AION.',a.map(([k,s])=>[k,st(...s.map(x=>sc(m,x[0]))),s.map(x=>[x[1],st(sc(m,x[0])),x[2],SL[m]+' ('+x[1]+'): '])])]);
+const ma=p=>p[2].flatMap(a=>a[2]).filter(s=>s[1]===1).length,otwarte=paczki.filter(p=>!p[1]).sort((a,b)=>ma(b)-ma(a));
+let na=null;for(const g of [PLAN?techniki.slice(0,4):techniki,rutyny.filter(r=>r[0]!=='Miesiąc'),otwarte.flatMap(p=>p[2].filter(a=>a[1]!==1).flatMap(a=>a[2])),otwarte.flatMap(p=>p[2].flatMap(a=>a[2]))])na=na||g.find(s=>s[1]===0)||g.find(s=>typeof s[1]==='string');
+na=na||techniki[0];
+const pole=(n,s,f,z)=>{const b=E('button',s===1?'mm-tak':'',n);b.type='button';[typeof s==='string'?s:'',z||''].filter(Boolean).forEach(x=>b.append(E('small','',x)));b.setAttribute('aria-label',n+', '+(s===1?'używasz':s||'jeszcze nie')+(z?': '+z:''));if(f)b.onclick=f;else b.disabled=true;return b};
+const ile=a=>a.filter(x=>x[1]===1).length+' z '+a.length;
+const glowa=(n,x)=>{const h=E('div','mm-h',n);h.append(E('span','mm-m',x));return h};
+const rzad=(n,a)=>{const d=E('div');d.append(glowa(n,ile(a)));const g=E('div','mm-g mm-w');a.forEach(([k,s,z])=>g.append(pole(k,s,()=>wyslij(z))));d.append(g);return d};
+const nav=E('div','mm-n'),V=E('div','mm-v'),W=[],N=[];
+const idz=i=>W.forEach((w,j)=>{w.className=i===j?'mm-on':'';N[j].setAttribute('aria-pressed',i===j)});
+const widok=n=>{const w=E('div'),i=W.length,b=E('button','',n);b.type='button';b.onclick=()=>idz(i);W.push(w);N.push(b);nav.append(b);V.append(w);return w};
+R.append(nav,V);
+const H=widok('Wszystko');
+{const d=E('div','mm-d'),l=E('div'),b=pole('Zacznij ↗',1,()=>wyslij((na[3]||'')+na[2]));b.setAttribute('aria-label','Zacznij: '+na[0]);l.append(E('span','mm-m','Spróbuj dziś'),E('b','',na[0]),E('span','mm-m','AION, '+(na[3]||'')+na[2]));d.append(l,b);H.append(d)}
+const G=E('div','mm-p');H.append(rzad('Techniki',techniki),G,E('div','mm-m',(PLAN?'Złote: używasz. W ramce: jeszcze nie albo dawno.':'Złote: użyte w tej rozmowie.')+' Kliknij agenta, żeby zobaczyć jego skille.'));
+paczki.forEach(([n,plan,agenci],i)=>{
+const k=E('div'),g=E('div','mm-g');k.append(glowa(n,plan?({'W planie firmowym.':'dla firm','W planie AION.':'w planie'})[plan]||'zamknięta':ile(agenci.flatMap(a=>a[2]))),g);agenci.slice(0,4).forEach(a=>g.append(pole(a[0],a[1]===1?1:0,()=>idz(i+1),plan?'':ile(a[2]))));G.append(k);
+const w=widok(n),s=E('div','mm-s');w.append(E('div','mm-m',plan||'Złote: używasz. W ramce: jeszcze nie albo dawno. Kliknij skill, żeby zacząć.'),s);
+agenci.forEach(a=>{const d=E('div'),q=E('div','mm-g');d.append(glowa(a[0],plan?'':ile(a[2])),q);a[2].forEach(([x,y,z,p])=>q.append(pole(x,y,plan?null:()=>wyslij(p+z),z)));s.append(d)})});
+if(rutyny.length){const r=rzad('Rutyny',rutyny);r.style.marginTop='24px';H.append(r)}
+idz(0)})();
+</script>

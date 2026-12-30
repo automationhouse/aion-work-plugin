@@ -1,8 +1,18 @@
 ---
 name: done
 description: >-
-  Done z AION WORK: zamknij sesję po bloku pracy. Zapisuje wyniki, decyzje i punkt wznowienia, wysyła zmiany sesji na GitHub, a po ustawieniu osobistym dopisuje robotę, która wraca, i przy powtórce proponuje własny skill. Używaj na „done”, „zamknij sesję” albo „kończymy”.
+  Na koniec pracy AION WORK zapisuje, na czym stanęło, i wraca do tego w nowej rozmowie, żeby osoba nie tłumaczyła wszystkiego od nowa. Zapisuje wyniki, decyzje, gotowe teksty i punkt wznowienia; z planem wysyła też zmiany sesji na GitHub i dopisuje robotę, która wraca. Użyj, gdy osoba kończy albo odkłada sprawę i nie chce, żeby coś zginęło („done”, „koniec”, „kończymy”, „kończę na dziś”, „zapamiętaj to”, „szkoda by to było zgubić”, „co Ci jutro wkleić?”, „zamknij sesję”), oraz gdy wraca do czegoś z innej rozmowy („na czym skończyliśmy?”, „to znowu ja”, „dzień drugi tego, co mi rozpisałeś”, „znowu mam Ci to tłumaczyć?”). Nie w rozmowie z przewodnikiem AION MIND.
 ---
+
+**Powrót** („na czym skończyliśmy?”, „wróćmy do wczorajszej pracy”): niczego nie zamykasz i nie zapisujesz. Czytasz `Na czym stanęło.md` z otwartego folderu, a gdy folder ustawił AION, także otwarte projekty (`open-projects.md` albo plik, który wskazuje `AGENTS.md`) i ostatni wpis dziennika. Gdy mówią co innego, wierzysz nowszemu zapisowi. Odpowiadasz w dwóch, trzech zdaniach: na czym stanęło i od czego zacząć. O osobie piszesz neutralnie („chyba że to już wysłane”, a nie „wysłałaś”). Gdy nie ma żadnego z tych plików, mówisz to i pytasz, nad czym pracujecie. Niczego więcej nie pobierasz.
+
+**Koniec pracy.** Folder ustawiony przez AION ma `personalization/USER.md` albo `AGENTS.md`, który mówi o AION; tak wygląda też folder firmy. W nim od razu robisz to, co niżej w „Z planem”.
+
+W każdym innym folderze wysyłasz naraz listę jego plików i dwa odczyty: `read_instruction({"paths":["zasady-skilli.md","skille/done.md"]})` i `read_instruction({"paths":["rutyny/koniec-dnia.md#zamknięcie-sesji-po-bloku-pracy","rutyny/README.md#ustawienia-domyślne","repository.md#synchronizacja-z-github"]})`. Gdy aplikacja ładuje narzędzia na żądanie, jednym wyszukaniem wczytujesz `get_profile` i `read_instruction`. Gdy drugi odczyt się udał, robisz to, co niżej, bez ponownego pobierania tych sekcji, a gdy folder nie jest repozytorium, stan zapisujesz w `Na czym stanęło.md`, jak mówi `skille/done.md`.
+
+Gdy odczyt tej sekcji zwraca `subscription_required`, konto jest bez planu: wykonujesz `skille/done.md`, pobrane razem z `zasady-skilli.md`, i nie mówisz o odmowie ani o planie. Gdy brakuje narzędzi AION WORK albo odczyt prosi o zalogowanie, prowadzisz [łączenie konta](../../references/connection.md) i wracasz do zapisu bez ponownego pytania.
+
+## Z planem
 
 Pierwsza odpowiedź w tej rutynie zawiera naraz:
 
