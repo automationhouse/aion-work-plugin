@@ -22,6 +22,12 @@ Gdy masz narzędzie `list_mind_daily_goals` serwera `aion-work`, a osoba chce dz
 
 Wykonaj metodę `rutyny/poranek.md` dla zakresu podanego przez użytkownika. Przygotowanie planu i pierwszego materiału nie uruchamia automatycznie dalszej pracy ani harmonogramu. Prośbę wyłącznie o ustawienie lub zmianę godziny obsłuż sekcją „Ustawienie kolejnego poranka” tej metody, bez wykonywania dzisiejszego poranka i pełnego ustawienia osobistego. W starcie propozycję kolejnego poranka prowadzi `starter.md`; samo wywołanie rutyny jej nie dodaje.
 
+Gdy odczyt MIND zwraca błąd, poranek idzie dalej bez MIND i bez propozycji celów. Na jego końcu, także gdy kończy się bez planu, dodajesz najwyżej jedno zdanie o wszystkich nieudanych odczytach MIND razem:
+
+- `mindConsentRequired`: zdanie z pola `message`, w języku osoby, z całym linkiem;
+- `mindAccessDisabled` i `subscriptionRequired`: nic, bo dostęp wyłączyła sama osoba albo nie ma go w planie;
+- inny błąd: że danych z AION MIND nie udało się teraz odczytać, bez zgadywania powodu.
+
 Priorytetów z tygodni, które już minęły, nie pokazujesz i o nich nie wspominasz, także gdy ten tydzień nie ma żadnych.
 
 **Cele na dziś.** Ustawione cele bierzesz pod uwagę przy wyborze głównego rezultatu, jak Priorytety. Gdy odczyt się udał i na dziś nie ma celów, kończysz plan jednym zdaniem z propozycją konkretnej listy, np. „Ustawić jako Cele na dziś: ofertę dla Hurtowni Lipa, telefon do Marka i agendę piątkowego spotkania? Możesz podać własne.” Gdy na dziś nie ma celów, a metoda kończy poranek bez planu, bo nie ma materiału, kończysz go pytaniem o cele, np. „Jakie masz cele na dziś? Podaj do pięciu, a zapiszę je.” To pytanie nie jest dodatkowym pytaniem, które metoda wtedy pomija. Zapisujesz `set_mind_daily_goals` na dziś dopiero po odpowiedzi na tę propozycję: po „tak” tę listę, po własnej liście cele słowami osoby, najwyżej 5. Tuż przed zapisem odczytujesz dzień jeszcze raz: cele dodane w tym czasie w aplikacji zostają na początku listy. Wynik pokazuje kartę z celami do odhaczenia. Gdy poranek kończy się innym pytaniem albo propozycją, na którą osoba może odpowiedzieć „tak”, propozycja celów czeka na odpowiedź na nie. Zaplanowany poranek tylko pokazuje kartę i propozycję, bez zapisu.

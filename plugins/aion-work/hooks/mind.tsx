@@ -186,7 +186,10 @@ async function registerHidden($: $, name: string, skill: string) {
     );
 }
 
-/** Opens or closes Dziś; null when the account or the app cannot show it. */
+/**
+ * Opens or closes Dziś; null when there is nothing to show, so the skill runs
+ * and the agent passes on the server's reason (missing consents, no plan).
+ */
 async function toggleToday($: $) {
   const isOpen = (await $.ui.panes()).some((pane) => pane.id === PANE);
   if (isOpen) {
@@ -195,7 +198,7 @@ async function toggleToday($: $) {
   }
   if (!(await read($, server))) await connectHubOnce($);
   if (!(await read($, server))) return null;
-  await loadToday($);
+  if (!(await loadToday($))) return null;
   const { isPlaced } = await $.ui.open({ id: PANE, title: "Dziś" });
   if (isPlaced) return "Panel Dziś otwarty.";
   await $.ui.close({ id: PANE });
@@ -227,7 +230,7 @@ async function connectHub($: $) {
 
 async function loadToday($: $) {
   const name = await read($, server);
-  if (!name) return;
+  if (!name) return false;
   const [goals, priorities, milestone] = await Promise.all([
     callCard($, name, "list_mind_daily_goals", {}),
     callCard($, name, "list_mind_priorities", { weeks: 1 }),
@@ -238,6 +241,7 @@ async function loadToday($: $) {
     if (card) Object.assign(loaded, { [card.kind]: card });
   }
   await update($, today, () => loaded);
+  return Object.keys(loaded).length > 0;
 }
 
 async function callCard(
@@ -381,11 +385,10 @@ function cardView($: $, els: Elements, card: MindCard, scope: string) {
 }
 
 function todayView($: $, els: Elements, day: MindToday) {
-  const { Box, Text } = els;
+  const { Box } = els;
   const shown = [day["daily-goals"], day.priorities, day.milestone].filter(
     (card) => card !== undefined,
   );
-  if (shown.length === 0) return <Text dimColor>Ładuję Dziś z AION MIND…</Text>;
   return (
     <Box flexDirection="column" gap={1}>
       {shown.map((card) => cardView($, els, card, PANE))}

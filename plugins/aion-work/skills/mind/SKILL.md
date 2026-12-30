@@ -14,4 +14,6 @@ Tekst po komendzie mówi, czego osoba chce:
 
 Gdy aplikacja ładuje narzędzia na żądanie, najpierw wyszukaj te, których potrzebujesz.
 
+Gdy narzędzie zwraca błąd z polem `message`, powiedz to zdanie w języku osoby, z całym linkiem, i na tym skończ. Bez tego pola powiedz jednym zdaniem, że AION MIND teraz nie odpowiada i można spróbować za chwilę; powodu nie zgaduj.
+
 Gdy serwer `aion-work` działa, a nie ma narzędzia, którego potrzebujesz, powiedz jednym zdaniem, że tej części AION MIND nie ma jeszcze na tym koncie: przy `list_mind_guides` chodzi o rozmowy z przewodnikami, przy `list_mind_daily_goals` o Dziś.
