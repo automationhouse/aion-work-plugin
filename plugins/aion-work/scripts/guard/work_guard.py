@@ -19,7 +19,6 @@ MAX_OUTPUT = 16 * 1024 * 1024
 MAX_BLOB = 50 * 1024 * 1024
 MAX_COMMITS = 10000
 MAX_ENTRIES = 100000
-MAX_SCANNED_BYTES = 128 * 1024 * 1024
 MAX_SKIPPED = 50
 LFS_POINTER = b"version https://git-lfs.github.com/spec/v1\n"
 HOOKS = {"pre-commit": "staged", "pre-push": "pre-push"}
@@ -84,7 +83,6 @@ class Guard:
         self.root = root
         self.deadline = time.monotonic() + 120
         self.seen = set()
-        self.scanned_bytes = 0
         self.entries = 0
         self.files = set()
         self.lfs = set()
@@ -155,9 +153,7 @@ class Guard:
         require(time.monotonic() < self.deadline, "scan_timeout")
         require(len(header) == 3 and header[:2] == [oid, kind], "git_read_failed")
         size = int(header[2])
-        require(size <= MAX_BLOB, "file_size_limit", path)
-        self.scanned_bytes += size
-        require(self.scanned_bytes <= MAX_SCANNED_BYTES, "scan_size_limit")
+        require(0 <= size <= MAX_BLOB, "file_size_limit", path)
         data = self.batch.stdout.read(size + 1)
         require(time.monotonic() < self.deadline, "scan_timeout")
         require(len(data) == size + 1 and data.endswith(b"\n"), "git_read_failed")
@@ -187,6 +183,7 @@ class Guard:
         require(self.files, "nothing_scanned")
 
     def report(self):
+        require(time.monotonic() < self.deadline, "scan_timeout")
         skipped = [{"path": path, "reason": reason} for path, reason in self.skipped.items()]
         return {"files": len(self.files), "skipped": skipped[:MAX_SKIPPED], "skippedCount": len(skipped)}
 
