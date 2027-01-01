@@ -2,6 +2,8 @@
 """AION WORK content guard. Reads Git objects; never creates commits or publishes work."""
 
 import argparse
+from contextlib import suppress
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,7 +16,7 @@ import tempfile
 import threading
 import time
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 MAX_OUTPUT = 16 * 1024 * 1024
 MAX_BLOB = 50 * 1024 * 1024
 MAX_COMMITS = 10000
@@ -78,11 +80,93 @@ def is_zero(value):
     return bool(value) and set(value) == {"0"}
 
 
+class CleanBlobs:
+    """Only successful blob checks can be reused. Paths and history are always checked."""
+
+    def __init__(self, guard):
+        self.previous = set()
+        self.clean = set()
+        self.file = None
+        self.hits = 0
+        try:
+            self.open(guard)
+        except Blocked as error:
+            if error.code != "linked_hook_path":
+                raise
+            self.file = None
+        except (OSError, ValueError, RuntimeError):
+            self.file = None
+
+    def open(self, guard):
+        folder = Path.home().resolve(strict=True) / ".aion-work-guard"
+        if folder.resolve().is_relative_to(guard.root.resolve()):
+            return
+        folder.mkdir(mode=0o700, exist_ok=True)
+        no_links(folder)
+        info = folder.stat()
+        if os.name == "posix" and (info.st_uid != os.getuid() or info.st_mode & 0o077):
+            return
+
+        objects = guard.git("rev-parse", "--git-path", "objects").rstrip(b"\n")
+        store = (guard.root / os.fsdecode(objects)).resolve(strict=True)
+        scope = hashlib.sha256(os.fsencode(store)).hexdigest()
+        rules = Path(__file__).read_bytes() + json.dumps(guard.policy, sort_keys=True).encode()
+        self.rules = hashlib.sha256(rules + scope.encode()).digest()
+        self.file = folder / scope
+        no_links(self.file)
+        if not self.file.exists():
+            return
+        info = self.file.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_size > 65 * (MAX_ENTRIES + 1):
+            return
+        if os.name == "posix" and (info.st_uid != os.getuid() or info.st_mode & 0o077):
+            return
+        checksum, _, body = self.file.read_bytes().partition(b"\n")
+        if checksum == hashlib.sha256(self.rules + body).hexdigest().encode():
+            self.previous = set(body.splitlines())
+
+    def check(self, guard, oid, data, path):
+        # Even a damaged Git object can have a valid header. Verify all bytes before reuse.
+        digest = hashlib.new("sha1" if len(oid) == 40 else "sha256")
+        digest.update(f"blob {len(data)}\0".encode())
+        digest.update(data)
+        require(digest.hexdigest() == oid, "git_read_failed")
+        key = hashlib.sha256(data).hexdigest().encode() if self.file else None
+        if key in self.previous:
+            self.hits += 1
+        else:
+            guard.content(data, path)
+            guard.checked += 1
+        if key:
+            self.clean.add(key)
+
+    def persist(self):
+        with suppress(OSError):
+            self.save()
+
+    def save(self):
+        if not self.file or self.clean <= self.previous:
+            return
+        records = self.clean | self.previous
+        if len(records) > MAX_ENTRIES:
+            records = self.clean
+        body = b"\n".join(sorted(records))
+        checksum = hashlib.sha256(self.rules + body).hexdigest().encode()
+        with tempfile.TemporaryDirectory(dir=self.file.parent) as directory:
+            temporary = Path(directory) / "checked"
+            with temporary.open("xb") as stream:
+                temporary.chmod(0o600)
+                stream.write(checksum + b"\n" + body)
+            os.replace(temporary, self.file)
+
+
 class Guard:
     def __init__(self, root):
         self.root = root
         self.deadline = time.monotonic() + 120
         self.seen = set()
+        self.cache = None
+        self.checked = 0
         self.entries = 0
         self.files = set()
         self.lfs = set()
@@ -125,18 +209,30 @@ class Guard:
         # Preserve ASCII secret signatures in every format without rejecting binary assets.
         # This does not decode images, compressed archives or external LFS objects.
         text = data.decode("ascii", errors="replace")
-        for code, pattern in RULES.items():
-            require(not pattern.search(text), code, path)
+        # These literals occur in every match of their rule, including URLs with mixed case.
+        if "-----BEGIN " in text:
+            require(not RULES["private_key"].search(text), "private_key", path)
+        if "gh" in text:
+            require(not RULES["github_token"].search(text), "github_token", path)
+        if "AKIA" in text or "ASIA" in text:
+            require(not RULES["aws_key"].search(text), "aws_key", path)
+        require(not RULES["api_token"].search(text), "api_token", path)
+        if "://" in text:
+            require(not RULES["credential_url"].search(text), "credential_url", path)
 
     def object(self, oid, kind, path):
         valid_oid(oid)
-        if oid in self.seen:
+        identity = (oid, kind)
+        if identity in self.seen:
             return
         data = self.read(oid, kind, path)
-        self.content(data, path)
+        if kind == "blob":
+            self.cache.check(self, oid, data, path)
+        else:
+            self.content(data, path)
         if data.startswith(LFS_POINTER):
             self.lfs.add(oid)
-        self.seen.add(oid)
+        self.seen.add(identity)
 
     def read(self, oid, kind, path):
         # One long-lived reader: a process per object made a long history slower than the time budget.
@@ -185,7 +281,7 @@ class Guard:
     def report(self):
         require(time.monotonic() < self.deadline, "scan_timeout")
         skipped = [{"path": path, "reason": reason} for path, reason in self.skipped.items()]
-        return {"files": len(self.files), "skipped": skipped[:MAX_SKIPPED], "skippedCount": len(skipped)}
+        return {"files": len(self.files), "checkedBlobs": self.checked, "reusedBlobs": self.cache.hits, "skipped": skipped[:MAX_SKIPPED], "skippedCount": len(skipped)}
 
     def index_entry(self, record):
         metadata, raw_path = record.split(b"\t", 1)
@@ -376,10 +472,16 @@ def main():
         repair(guard)
     elif args.command == "status":
         require(status(guard), "guard_not_installed")
-    elif args.command == "staged":
-        guard.staged()
     else:
-        guard.pre_push()
+        guard.cache = CleanBlobs(guard)
+        scan = guard.staged if args.command == "staged" else guard.pre_push
+        try:
+            scan()
+        except Blocked as error:
+            if error.code == "scan_timeout":
+                guard.cache.persist()
+            raise
+        guard.cache.persist()
     scanned = guard.report() if args.command in ("staged", "pre-push") else {}
     print(json.dumps({"ok": True, "operation": args.command, "policyVersion": guard.policy["version"], **scanned}))
 
